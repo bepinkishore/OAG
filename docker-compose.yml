@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: oag_postgres
+    environment:
+      POSTGRES_DB: oag_db
+      POSTGRES_USER: oag_user
+      POSTGRES_PASSWORD: oag_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - oag_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: oag_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  oag_pgdata:
